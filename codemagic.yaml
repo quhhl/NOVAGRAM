@@ -1,0 +1,15 @@
+workflows:
+  telegram-android:
+    name: ORVAGRAM Android Build
+    max_build_duration: 120
+    environment:
+      java: 17
+      vars:
+        GRADLE_OPTS: "-Xmx4g -Dorg.gradle.daemon=false"
+    scripts:
+      - name: Build ORVAGRAM APK
+        script: |
+          chmod +x gradlew
+          ./gradlew :TMessagesProj_App:assembleAfatRelease --no-daemon
+    artifacts:
+      - TMessagesProj_App/build/outputs/apk/**/*.apk
